@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Seu pedido está pronto!{% endblock %}
+
+{% block content %}
+
+<section class="intro">
+
+    <span class="tag">PEDIDO FINALIZADO</span>
+
+    <h1>Sua pizza está pronta! 🎉</h1>
+
+    <p>Confira os detalhes do seu pedido.</p>
+
+</section>
+
+<div class="result-card">
+
+    <div class="pizza-icon">🍕</div>
+
+    <h2>Resumo do pedido</h2>
+
+    <div class="order-item">
+        <span>Tamanho</span>
+        <strong>{{ pizza.name }}</strong>
+    </div>
+
+    <div class="order-item">
+        <span>Preço da pizza</span>
+        <strong>R$ {{ "%.2f"|format(pizza.price) }}</strong>
+    </div>
+
+    <div class="order-item">
+        <span>Massa</span>
+        <strong>{{ dough.name }}</strong>
+    </div>
+
+    <div class="order-item">
+        <span>Preço da massa</span>
+        <strong>R$ {{ "%.2f"|format(dough.price) }}</strong>
+    </div>
+
+    <div class="order-item">
+        <span>Ingrediente</span>
+        <strong>{{ topping.name }}</strong>
+    </div>
+
+    <div class="order-item">
+        <span>Preço do ingrediente</span>
+        <strong>R$ {{ "%.2f"|format(topping.price) }}</strong>
+    </div>
+
+    <div class="total">
+        <span>Total do pedido</span>
+
+        <strong>
+            R$ {{ "%.2f"|format(total) }}
+        </strong>
+    </div>
+
+    {% if total >= 50 %}
+
+    <div class="promotion">
+        🎁 Parabéns! Você ganhou uma sobremesa!
+    </div>
+
+    {% else %}
+
+    <div class="promotion">
+        😋 Sua pizza será preparada com muito carinho!
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="card-button">
+        Fazer outro pedido
+    </a>
+
+</div>
+
+{% endblock %}
